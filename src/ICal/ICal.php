@@ -898,7 +898,11 @@ class ICal
         $string = implode(PHP_EOL, $lines);
         $string = str_ireplace('&nbsp;', ' ', $string);
 
+        // Handle RFC-compliant folding (CRLF + space/tab)
         $cleanedString = preg_replace('/' . PHP_EOL . '[ \t]/', '', $string);
+
+        // Handle non-standard folding using '=' at end of line
+        $cleanedString = preg_replace('/=\s*' . PHP_EOL . '/', '', $cleanedString);
 
         $lines = explode(PHP_EOL, $cleanedString ?: $string);
 
